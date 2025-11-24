@@ -1248,10 +1248,11 @@ class Redis(VectorStore):
             )
 
         except ImportError:
-            raise ImportError(
-                "Could not import redis python package. "
-                "Please install it with `pip install redis`."
-            )
+            from redis.commands.search.index_definition import IndexDefinition, IndexType
+            # raise ImportError(
+            #     "Could not import redis python package. "
+            #     "Please install it with `pip install redis`."
+            # )
 
         # Set vector dimension
         # can't obtain beforehand because we don't
